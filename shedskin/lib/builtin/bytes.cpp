@@ -146,11 +146,13 @@ str *bytes::__repr__() {
     size_t hasq = this->unit.find('\'');
     size_t hasd = this->unit.find('\"');
 
-    if (hasq != std::string::npos && hasd != std::string::npos) {
-        separator += "'"; let += "'";
-    }
     if (hasq != std::string::npos && hasd == std::string::npos)
         quote = "\"";
+
+    /* a bytearray always escapes a single quote, bytes only when it is the quote used */
+    if (hasq != std::string::npos && (frozen == 0 || hasd != std::string::npos)) {
+        separator += "'"; let += "'";
+    }
 
     if(frozen == 0)
         ss << "bytearray(";

@@ -456,6 +456,27 @@ def test_dict_copy_into_empty():
     assert big[10] == 100 and 10 not in big2 and big2[11] == 121
 
 
+def test_view_repr():
+    # (single-key dicts, as shedskin dicts do not preserve insertion order)
+    d = {"a'b": 1}
+    assert repr(d.keys()) == 'dict_keys(["a\'b"])'
+    assert repr(d.values()) == 'dict_values([1])'
+    assert repr(d.items()) == 'dict_items([("a\'b", 1)])'
+    assert str(d.keys()) == 'dict_keys(["a\'b"])'
+    assert '%s %r' % (d.values(), d.items()) == 'dict_values([1]) dict_items([("a\'b", 1)])'
+    assert '{}'.format(d.keys()) == 'dict_keys(["a\'b"])'
+    e = {7: [b'x']}
+    k = e.keys()
+    assert repr(k) == 'dict_keys([7])'
+    assert repr(e.values()) == "dict_values([[b'x']])"
+    assert repr(e.items()) == "dict_items([(7, [b'x'])])"
+    del e[7]
+    assert repr(k) == 'dict_keys([])'  # view is live
+    e[8] = [b'y']
+    assert repr(k) == 'dict_keys([8])'
+    assert repr(e.values()) == "dict_values([[b'y']])"
+
+
 def test_all():
     test_dict_copy_into_empty()
     test_dict_convert()
@@ -480,6 +501,7 @@ def test_all():
     test_view_len_bool()
     test_keyerror_message()
     test_dict_key_identity()
+    test_view_repr()
 
 
 if __name__ == "__main__":
