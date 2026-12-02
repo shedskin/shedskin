@@ -15,7 +15,8 @@ public:
     __dictiterkeys(dict<K, V> *p);
     K __next__();
 
-    inline str *__str__() { return new str("dict_keys"); }
+    str *__repr__();
+    inline str *__str__() { return __repr__(); }
     inline __ss_int __len__() { return p->__len__(); } /* view is live: reflects the dict's current size */
 };
 
@@ -27,7 +28,8 @@ public:
     __dictitervalues(dict<K, V> *p);
     V __next__();
 
-    inline str *__str__() { return new str("dict_values"); }
+    str *__repr__();
+    inline str *__str__() { return __repr__(); }
     inline __ss_int __len__() { return p->__len__(); } /* view is live: reflects the dict's current size */
 };
 
@@ -39,7 +41,8 @@ public:
     __dictiteritems(dict<K, V> *p);
     tuple2<K, V> *__next__();
 
-    inline str *__str__() { return new str("dict_items"); }
+    str *__repr__();
+    inline str *__str__() { return __repr__(); }
     inline __ss_int __len__() { return p->__len__(); } /* view is live: reflects the dict's current size */
 };
 
@@ -552,6 +555,54 @@ template<class K, class V> tuple2<K, V> *__dictiteritems<K, V>::__next__() {
     tuple2<K, V> *t = new tuple2<K, V>(2, (*it).first, (*it).second);
     it++;
     return t;
+}
+
+/* repr of a view: its contents, as CPython (dict_keys([..]), dict_values([..]), dict_items([(.., ..), ..])) */
+
+template<class K, class V> str *__dictiterkeys<K, V>::__repr__() {
+    str *r = new str("dict_keys([");
+    __ss_int i = p->__len__();
+
+    for (const auto& [key, value] : p->gcd) {
+        r->unit += repr(key)->unit;
+        if(--i > 0)
+            *r += ", ";
+    }
+
+    *r += "])";
+    return r;
+}
+
+template<class K, class V> str *__dictitervalues<K, V>::__repr__() {
+    str *r = new str("dict_values([");
+    __ss_int i = p->__len__();
+
+    for (const auto& [key, value] : p->gcd) {
+        r->unit += repr(value)->unit;
+        if(--i > 0)
+            *r += ", ";
+    }
+
+    *r += "])";
+    return r;
+}
+
+template<class K, class V> str *__dictiteritems<K, V>::__repr__() {
+    str *r = new str("dict_items([");
+    __ss_int i = p->__len__();
+
+    for (const auto& [key, value] : p->gcd) {
+        *r += "(";
+        r->unit += repr(key)->unit;
+        *r += ", ";
+        r->unit += repr(value)->unit;
+        *r += ")";
+        if(--i > 0)
+            *r += ", ";
+    }
+
+    *r += "])";
+    return r;
 }
 
 template<class K, class V> __ss_int dict<K, V>::__hash__() {

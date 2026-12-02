@@ -778,6 +778,28 @@ def test_bytearray_from_str_keywords():
     assert bytearray('h\xffi', encoding='ascii', errors='replace') == b'h?i'
 
 
+def test_bytearray_repr_quotes():
+    # a bytearray always escapes a single quote (bytes only when it is the quote used)
+    assert repr(bytearray(b"'")) == r"""bytearray(b"\'")"""
+    assert repr(bytearray(b"a'b")) == r"""bytearray(b"a\'b")"""
+    assert repr(bytearray(b'"')) == r"""bytearray(b'"')"""
+    assert repr(bytearray(b"'\"")) == r"""bytearray(b'\'"')"""
+    assert repr(bytearray(b"\\'")) == r"""bytearray(b"\\\'")"""
+    assert repr(bytearray(b"\t'\xff")) == r"""bytearray(b"\t\'\xff")"""
+    assert repr(bytearray(b"ab")) == "bytearray(b'ab')"
+    ba = bytearray(b"a'b")
+    assert str(ba) == r"""bytearray(b"a\'b")"""
+    assert '%s|%r' % (ba, ba) == r"""bytearray(b"a\'b")|bytearray(b"a\'b")"""
+    assert '{}'.format(ba) == r"""bytearray(b"a\'b")"""
+    assert repr([ba]) == r"""[bytearray(b"a\'b")]"""
+    assert repr({1: ba}) == r"""{1: bytearray(b"a\'b")}"""
+    assert b'%r' % ba == rb"""bytearray(b"a\'b")"""
+    # bytes is unchanged
+    assert repr(b"a'b") == """b"a'b\""""
+    assert repr(bytes(ba)) == repr(b"a'b")
+    assert repr(b"'\"") == r"""b'\'"'"""
+
+
 def test_all():
     test_unchanged_results_are_copies()
     test_index_error_messages()
@@ -812,6 +834,7 @@ def test_all():
     test_bytearray_join_resized_during_iteration()
     test_bytearray_explicit_dunder_calls()
     test_bytearray_from_str_keywords()
+    test_bytearray_repr_quotes()
 
 
 if __name__ == "__main__":
