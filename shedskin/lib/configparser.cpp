@@ -430,7 +430,13 @@ static str *__re_escape(str *s_) {
     return __re__::escape(s_);
 }
 
-void *RawConfigParser::__init__(dict<str *, str *> *defaults, __ss_int allow_no_value, tuple<str *> *delimiters, tuple<str *> *comment_prefixes, tuple<str *> *inline_comment_prefixes, __ss_int strict, __ss_int empty_lines_in_values, str *default_section_, Interpolation *interpolation_, __ss_int allow_unnamed_section) {
+/* delimiters/comment prefixes may be any iterable of str (CPython stores
+   tuple(arg)): tuple, list, set, generator.. */
+static tuple<str *> *__str_tuple(pyiter<str *> *it) {
+    return new tuple<str *>(new list<str *>(it));
+}
+
+void *RawConfigParser::__init__(dict<str *, str *> *defaults, __ss_int allow_no_value, pyiter<str *> *delimiters, pyiter<str *> *comment_prefixes, pyiter<str *> *inline_comment_prefixes, __ss_int strict, __ss_int empty_lines_in_values, str *default_section_, Interpolation *interpolation_, __ss_int allow_unnamed_section) {
     __ss_int __3;
     tuple<str *> *__0;
     str *key, *value;
@@ -441,9 +447,9 @@ void *RawConfigParser::__init__(dict<str *, str *> *defaults, __ss_int allow_no_
     this->BOOLEAN_STATES = RawConfigParser::_boolean_states;
     this->_sections = (new dict<str *, dict<str *, str *> *>());
     this->_defaults = (new dict<str *, str *>());
-    this->_delimiters = (delimiters != NULL) ? delimiters : (new tuple<str *>(2, const_74, const_1));
-    this->_comment_prefixes = (comment_prefixes != NULL) ? comment_prefixes : (new tuple<str *>(2, const_75, const_76));
-    this->_inline_comment_prefixes = (inline_comment_prefixes != NULL) ? inline_comment_prefixes : (new tuple<str *>());
+    this->_delimiters = (delimiters != NULL) ? __str_tuple(delimiters) : (new tuple<str *>(2, const_74, const_1));
+    this->_comment_prefixes = (comment_prefixes != NULL) ? __str_tuple(comment_prefixes) : (new tuple<str *>(2, const_75, const_76));
+    this->_inline_comment_prefixes = (inline_comment_prefixes != NULL) ? __str_tuple(inline_comment_prefixes) : (new tuple<str *>());
     this->_strict = strict;
     this->_allow_no_value = allow_no_value;
     this->_empty_lines_in_values = empty_lines_in_values;

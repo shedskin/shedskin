@@ -375,14 +375,14 @@ public:
     __re__::Pattern *_optcre;
 
     RawConfigParser() {}
-    RawConfigParser(dict<str *, str *> *defaults, __ss_int allow_no_value=0, tuple<str *> *delimiters=NULL, tuple<str *> *comment_prefixes=NULL, tuple<str *> *inline_comment_prefixes=NULL, __ss_int strict=1, __ss_int empty_lines_in_values=1, str *default_section_=NULL, Interpolation *interpolation_=NULL, __ss_int allow_unnamed_section=0) {
+    RawConfigParser(dict<str *, str *> *defaults, __ss_int allow_no_value=0, pyiter<str *> *delimiters=NULL, pyiter<str *> *comment_prefixes=NULL, pyiter<str *> *inline_comment_prefixes=NULL, __ss_int strict=1, __ss_int empty_lines_in_values=1, str *default_section_=NULL, Interpolation *interpolation_=NULL, __ss_int allow_unnamed_section=0) {
         this->__class__ = cl_RawConfigParser;
         __init__(defaults, allow_no_value, delimiters, comment_prefixes, inline_comment_prefixes, strict, empty_lines_in_values, default_section_, interpolation_, allow_unnamed_section);
     }
     /* interpolation= omitted (the model's __void default): use the
        class-specific default; an explicit None (NULL) above means no
        interpolation, as in CPython */
-    RawConfigParser(dict<str *, str *> *defaults, __ss_int allow_no_value, tuple<str *> *delimiters, tuple<str *> *comment_prefixes, tuple<str *> *inline_comment_prefixes, __ss_int strict, __ss_int empty_lines_in_values, str *default_section_, __ss_void_struct, __ss_int allow_unnamed_section=0) {
+    RawConfigParser(dict<str *, str *> *defaults, __ss_int allow_no_value, pyiter<str *> *delimiters, pyiter<str *> *comment_prefixes, pyiter<str *> *inline_comment_prefixes, __ss_int strict, __ss_int empty_lines_in_values, str *default_section_, __ss_void_struct, __ss_int allow_unnamed_section=0) {
         this->__class__ = cl_RawConfigParser;
         __init__(defaults, allow_no_value, delimiters, comment_prefixes, inline_comment_prefixes, strict, empty_lines_in_values, default_section_, this->_default_interpolation(), allow_unnamed_section);
     }
@@ -406,7 +406,7 @@ public:
     __ss_bool has_section(str *section);
     __ss_bool remove_option(str *section, str *option);
     __ss_bool remove_section(str *section);
-    void *__init__(dict<str *, str *> *defaults, __ss_int allow_no_value=0, tuple<str *> *delimiters=NULL, tuple<str *> *comment_prefixes=NULL, tuple<str *> *inline_comment_prefixes=NULL, __ss_int strict=1, __ss_int empty_lines_in_values=1, str *default_section_=NULL, Interpolation *interpolation_=NULL, __ss_int allow_unnamed_section=0);
+    void *__init__(dict<str *, str *> *defaults, __ss_int allow_no_value=0, pyiter<str *> *delimiters=NULL, pyiter<str *> *comment_prefixes=NULL, pyiter<str *> *inline_comment_prefixes=NULL, __ss_int strict=1, __ss_int empty_lines_in_values=1, str *default_section_=NULL, Interpolation *interpolation_=NULL, __ss_int allow_unnamed_section=0);
     __ss_bool has_option(str *section, str *option);
     void *write(file *fp, __ss_int space_around_delimiters=1);
     void *_write_section(file *fp, str *section_name, dict<str *, str *> *section_items, str *delimiter, __ss_int unnamed=0);
@@ -494,14 +494,14 @@ through the _interpolation member, so no overrides are needed here.
 public:
 
     ConfigParser() {}
-    ConfigParser(dict<str *, str *> *defaults, __ss_int allow_no_value=0, tuple<str *> *delimiters=NULL, tuple<str *> *comment_prefixes=NULL, tuple<str *> *inline_comment_prefixes=NULL, __ss_int strict=1, __ss_int empty_lines_in_values=1, str *default_section_=NULL, Interpolation *interpolation_=NULL, __ss_int allow_unnamed_section=0) {
+    ConfigParser(dict<str *, str *> *defaults, __ss_int allow_no_value=0, pyiter<str *> *delimiters=NULL, pyiter<str *> *comment_prefixes=NULL, pyiter<str *> *inline_comment_prefixes=NULL, __ss_int strict=1, __ss_int empty_lines_in_values=1, str *default_section_=NULL, Interpolation *interpolation_=NULL, __ss_int allow_unnamed_section=0) {
         this->__class__ = cl_ConfigParser;
         __init__(defaults, allow_no_value, delimiters, comment_prefixes, inline_comment_prefixes, strict, empty_lines_in_values, default_section_, interpolation_, allow_unnamed_section);
     }
     /* interpolation= omitted (the model's __void default): use the
        class-specific default; an explicit None (NULL) above means no
        interpolation, as in CPython */
-    ConfigParser(dict<str *, str *> *defaults, __ss_int allow_no_value, tuple<str *> *delimiters, tuple<str *> *comment_prefixes, tuple<str *> *inline_comment_prefixes, __ss_int strict, __ss_int empty_lines_in_values, str *default_section_, __ss_void_struct, __ss_int allow_unnamed_section=0) {
+    ConfigParser(dict<str *, str *> *defaults, __ss_int allow_no_value, pyiter<str *> *delimiters, pyiter<str *> *comment_prefixes, pyiter<str *> *inline_comment_prefixes, __ss_int strict, __ss_int empty_lines_in_values, str *default_section_, __ss_void_struct, __ss_int allow_unnamed_section=0) {
         this->__class__ = cl_ConfigParser;
         __init__(defaults, allow_no_value, delimiters, comment_prefixes, inline_comment_prefixes, strict, empty_lines_in_values, default_section_, this->_default_interpolation(), allow_unnamed_section);
     }

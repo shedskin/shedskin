@@ -864,9 +864,12 @@ class CMakeBuilder:
         under build/, so the checkout is left alone) and run name_main.py
         against it. Returns (success, output)."""
         label = " ".join([name] + variant)
-        dest = (self.build_dir / "extmod" / "-".join([name] + [
-            v.lstrip("-") for v in variant
-        ])).resolve()
+        # not Path.resolve(): for a path that does not exist yet, it may keep
+        # the '\\?\' prefix under windows when another thread creates a parent
+        # folder meanwhile, and cmd.exe/msbuild cannot handle such a path
+        dest = pathlib.Path(os.path.abspath(self.build_dir / "extmod" / "-".join(
+            [name] + [v.lstrip("-") for v in variant]
+        )))
         if dest.exists():
             shutil.rmtree(dest)
         shutil.copytree(

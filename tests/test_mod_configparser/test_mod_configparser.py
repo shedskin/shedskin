@@ -1048,6 +1048,25 @@ def test_delimiters():
     assert sorted(open(writefile).read().split('\n')) == ['', '', '[s]', 'a=1', 'b=2', 'c=3']
 
 
+def test_prefixes_any_iterable():
+    # delimiters and comment prefixes may be lists (any iterable of str),
+    # not only tuples
+    config = configparser.ConfigParser(inline_comment_prefixes=['#', ';'])
+    config.read_string('[s]\nk = v # comment\n')
+    assert config.get('s', 'k') == 'v'
+
+    # the list is copied (tuple(arg)): later changes have no effect
+    delims = ['==']
+    config2 = configparser.RawConfigParser(delimiters=delims, comment_prefixes=['//'])
+    delims.append('~')
+    config2.read_string('[s]\n// c\na == 1\nb ~ 2 == 3\n')
+    assert sorted(config2.items('s')) == [('a', '1'), ('b ~ 2', '3')]
+
+    config3 = configparser.ConfigParser(comment_prefixes={'%'})
+    config3.read_string('[s]\n% c\na = 1\n')
+    assert config3.items('s') == [('a', '1')]
+
+
 def test_comment_prefixes():
     # full-line comments: default '#' and ';', only at the start of a
     # (stripped) line
@@ -1571,6 +1590,7 @@ def test_all():
     test_allow_no_value()
     test_delimiters()
     test_comment_prefixes()
+    test_prefixes_any_iterable()
     test_multiline_values()
     test_strict()
     test_raw_constructor_args()
