@@ -1262,6 +1262,7 @@ class GenerateVisitor(ast_utils.BaseNodeVisitor):
             self.print()
 
         # --- instance variables
+        decls: list[tuple[str, str]] = []
         for var in python.stable_vars(cl.vars.values()):
             if var.invisible:
                 continue  # var.name in cl.virtualvars: continue
@@ -1272,11 +1273,17 @@ class GenerateVisitor(ast_utils.BaseNodeVisitor):
             if var.name in vars:
                 continue
             if var in self.gx.merged_inh and self.gx.merged_inh[var]:
-                self.output(
-                    typestr.nodetypestr(self.gx, var, cl, mv=self.mv)
-                    + self.cpp_name(var)
-                    + ";"
+                decls.append(
+                    (typestr.nodetypestr(self.gx, var, cl, mv=self.mv), self.cpp_name(var))
                 )
+
+        # largest alignment first, so the C++ compiler needs no padding between members
+        # (with __SS_INT32, an int is 4 bytes). the sort is stable, so the (name) order of
+        # stable_vars remains within each group. pickle support (see extmod) still uses
+        # stable_vars itself.
+        order = {"__ss_int": 1, "__ss_bool": 2}
+        for ts, name in sorted(decls, key=lambda decl: order.get(decl[0].strip(), 0)):
+            self.output(ts + name + ";")
 
         if [v for v in cl.vars if not v.startswith("__")]:
             self.print()
