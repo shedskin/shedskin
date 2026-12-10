@@ -718,10 +718,23 @@ __ss_int __extslice_size(__ss_int x, __ss_int l, __ss_int u, __ss_int s, __ss_in
 namespace __shedskin__ {
 void *__ss_free_lists[17];
 
+/* GC_malloc_many builds the free list of a fresh block from its last object down (see
+   GC_build_fl), so reverse it: consecutive allocations then get ascending addresses */
+static inline void *__ss_reverse_list(void *p) {
+    void *r = nullptr;
+    while (p) {
+        void *n = GC_NEXT(p);
+        GC_NEXT(p) = r;
+        r = p;
+        p = n;
+    }
+    return r;
+}
+
 void *__ss_gc_malloc_slow(std::size_t n) {
     std::size_t g = (n >> 4) + 1;
     if (g < 17) {
-        void *p = GC_malloc_many(16*g-1);
+        void *p = __ss_reverse_list(GC_malloc_many(16*g-1));
         if (!p)
             return nullptr;
         __ss_free_lists[g] = GC_NEXT(p);
@@ -786,7 +799,7 @@ static __SS_NOINLINE void *__ss_new_malloc_slow(std::size_t n) {
     std::size_t g = (n >> 4) + 1;
     void *p;
     if (g < 17) {
-        p = GC_malloc_many(16*g-1);
+        p = __ss_reverse_list(GC_malloc_many(16*g-1));
         if (p) {
             __ss_new_free_lists[g] = GC_NEXT(p);
             GC_NEXT(p) = nullptr;
