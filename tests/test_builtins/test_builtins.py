@@ -347,8 +347,15 @@ def test_max():
 
     try:
         max(xs)
-    except ValueError:
-        pass
+    except ValueError as e:
+        assert str(e) == 'max() iterable argument is empty'
+    else:
+        assert False
+
+    try:  # fused generator expression path
+        max(x for x in [1, 2] if x > 5)
+    except ValueError as e:
+        assert str(e) == 'max() iterable argument is empty'
     else:
         assert False
 
@@ -383,8 +390,15 @@ def test_min():
 
     try:
         min(xs)
-    except ValueError:
-        pass
+    except ValueError as e:
+        assert str(e) == 'min() iterable argument is empty'
+    else:
+        assert False
+
+    try:  # fused generator expression path
+        min(x for x in [1, 2] if x > 5)
+    except ValueError as e:
+        assert str(e) == 'min() iterable argument is empty'
     else:
         assert False
 

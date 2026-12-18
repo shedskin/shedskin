@@ -5944,7 +5944,7 @@ class GenerateVisitor(ast_utils.BaseNodeVisitor):
             )
         self.listcomp_rec(node, node.generators, lcfunc, False, fuse_reduce)
         if fuse_reduce and op != "sum":
-            msg = "min() arg is an empty sequence" if op == "min" else "max() arg is an empty sequence"
+            msg = "min() iterable argument is empty" if op == "min" else "max() iterable argument is empty"
             self.output('if (__ss_first) throw new ValueError(new str("' + msg + '"));')
         self.output("return __ss_result;")
         self.deindent()

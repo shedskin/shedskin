@@ -235,7 +235,7 @@ template<class A, class B, class D> __ss_minmax_t<typename A::for_in_unit, D> __
     END_FOR
     if(first) {
         if constexpr( std::is_same_v<D, __ss_void_struct> )
-            throw new ValueError(new str("max() arg is an empty sequence"));
+            throw new ValueError(new str("max() iterable argument is empty"));
         else
             return default_;
     }
@@ -300,7 +300,7 @@ template<class A, class B, class D> __ss_minmax_t<typename A::for_in_unit, D> __
     END_FOR
     if(first) {
         if constexpr( std::is_same_v<D, __ss_void_struct> )
-            throw new ValueError(new str("min() arg is an empty sequence"));
+            throw new ValueError(new str("min() iterable argument is empty"));
         else
             return default_;
     }
